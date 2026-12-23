@@ -1,0 +1,104 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h1>Data Bindings</h1>
+            <h3>One-way and Two-way (using NgModel)</h3>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="row">
+        <div class="col-12">
+            <h2>Interpolation Data Binding</h2>
+            .ts -> .html
+        </div>
+        <br>
+        <div class="col-4">
+            <h3>Learn {{courseName}}</h3>
+        </div>
+        <div class="col-4">
+            <p>{{rollNo}}</p>
+        </div>
+        <div class="col-4">
+            <input type="text" value="{{videoCount}}">
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="row">
+        <div class="col-12">
+            <h2>Property Data Binding</h2>
+            .ts -> .html
+        </div>
+        <br>
+        <div class="col-4">
+            <h3 [class]="textColorName">Learn {{courseName}}</h3>
+        </div>
+        <div class="col-4">
+            <input [type]="inputType" [value]="videoCount">
+        </div>
+        <div class="col-4">
+            <textarea [placeholder]="textareaPlaceholder" [rows]="totalRows"></textarea>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="row">
+        <div class="col-12">
+            <h2>Event Data Binding</h2>
+            .html -> .ts
+        </div>
+        <br>
+        <div class="col-3">
+            <button class="btn btn-primary" (click)="showWelcomeButtonAlert()">show Welcome</button>
+        </div>
+        <div class="col-3">
+            <button class="btn btn-primary" (click)="showSelectedLanguage('Urdu')">Urdu</button>
+            <button class="btn btn-primary" (click)="showSelectedLanguage('English')">English</button>
+            <button class="btn btn-primary" (click)="showSelectedLanguage('Arabic')">Arabic</button>
+        </div>
+        <div class="col-3">
+            <select class="form-select" (change)="onDropdownChange()">
+                <option value="Karachi">Karachi</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Islamabad">Islamabad</option>
+            </select>
+        </div>
+        <div class="col-3">
+            <input type="text" [value]="courseName" (input)="inputChanges()">
+        </div>
+    </div>
+
+    <hr>
+    <hr>
+
+    <div class="row">
+        <div class="col-12">
+            <h2>Two-way Data Binding using NgModel </h2>
+        </div>
+        <br>
+        <div class="col-3">
+            <input type="text" [(ngModel)]="courseName">
+        </div>
+        <div class="col-3">
+            <select class="form-select" [(ngModel)] = "selectedCity">
+                <option value="Karachi">Karachi</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Islamabad">Islamabad</option>
+            </select>
+        </div>
+        <div class="col-3">
+            <p>selectedCity => {{selectedCity}}</p>
+        </div>
+        <div class="col-3">
+            <input type="checkbox" [(ngModel)] = "isActive">
+            <br>
+            {{isActive}}
+        </div>
+    </div>
+    <hr>
+    <hr>
+</div>
